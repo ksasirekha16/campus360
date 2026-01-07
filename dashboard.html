@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CAMPUS360 Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script src="dashboard.js"></script>
+<style>
+body{
+  background: linear-gradient(135deg,#f5e6ff,#e8d8ff);
+  font-family: 'Segoe UI', sans-serif;
+  padding:20px;
+}
+
+h2,h3,h4{
+  color:#4b0082;
+}
+
+section{
+  background:#ffffffcc;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:14px;
+  box-shadow:0 8px 18px rgba(150,120,200,0.2);
+}
+
+input,select,button{
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid #c3a6ff;
+  margin:5px;
+  outline:none;
+}
+
+button{
+  background:#b58cff;
+  color:white;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#9b6cff;
+  transform:scale(1.05);
+}
+
+#graph{
+  border-radius:14px;
+  background:#fff;
+}
+
+#lostList li{
+  background:#f3eaff;
+  margin:6px;
+  padding:6px;
+  border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>🎓 CAMPUS360 – Smart Campus Assistant</h2>
+
+<hr>
+
+<h3>🎤 AI Voice Assistant</h3>
+<button onclick="startAssistant()">🎙 Ask CAMPUS360</button>
+<p id="aiText"></p>
+
+<hr>
+
+<h3>🚨 Emergency SOS</h3>
+<select id="sosTo">
+  <option>Friend</option>
+  <option>Mother</option>
+  <option>Father</option>
+  <option>Guardian</option>
+  <option>Mentor</option>
+  <option>Warden</option>
+</select>
+
+<input type="text" id="mobile" placeholder="Enter mobile number">
+<button onclick="sendSOS()">Send SOS</button>
+<p id="sosMsg"></p>
+
+<hr>
+<hr>
+
+<h3>🔎 Lost & Found – Report Lost Item</h3>
+
+<input id="itemName" placeholder="Item Name">
+<input id="itemPlace" placeholder="Last Seen Place">
+<input id="itemContact" placeholder="Your Mobile Number">
+<button onclick="reportLost()">Report Lost</button>
+
+<h4>📋 Lost Items List</h4>
+<ul id="lostList"></ul>
+
+
+<h3>🗺 Campus Navigation</h3>
+From:
+<select id="start">
+  <option>Main Gate</option>
+  <option>Library</option>
+  <option>Canteen</option>
+  <option>Hostel</option>
+</select>
+
+To:
+<select id="end">
+  <option>Library</option>
+  <option>Main Gate</option>
+  <option>Canteen</option>
+  <option>Hostel</option>
+</select>
+
+<button onclick="findPath()">Find Shortest Path</button>
+<p id="route"></p>
+
+<div id="graph" style="width:600px;height:500px;"></div>
+
+</body>
+</html>
